@@ -1,5 +1,9 @@
 # Configuración local con credenciales (NO subir a GitHub)
 config.json
+weather_cache.json
+
+# Ejecutables y accesos directos locales
+reinicio.command
 
 # Copias de seguridad locales
 *.bk
@@ -8,6 +12,7 @@ config.json
 *.log
 app.log
 nohup.out
+logs/
 
 # Archivos del sistema operativo
 .DS_Store

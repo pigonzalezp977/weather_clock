@@ -212,7 +212,7 @@ def main():
 
         # 4. Detener proceso anterior
         print_step("⏹️", "Deteniendo proceso anterior...")
-        stop_cmd = 'pkill -9 -f "python3 clock.py"'
+        stop_cmd = 'pkill -9 -f "clock.py"'
         execute_sudo_command(ssh_client, stop_cmd, password)
         print_success(f"Comando '{stop_cmd}' ejecutado.")
 
@@ -222,7 +222,7 @@ def main():
         print_step("▶️", "Iniciando clock.py en segundo plano...")
         start_cmd = (
             f"cd {REMOTE_DIR} && "
-            f"DISPLAY=:0 nohup python3 {LOCAL_FILE} > app.log 2>&1 < /dev/null &"
+            f"DISPLAY=:0 nohup python3 -u {LOCAL_FILE} > app.log 2>&1 < /dev/null &"
         )
         ssh_client.exec_command(start_cmd)
         print_success("Proceso lanzado con DISPLAY=:0 en segundo plano.")
@@ -230,7 +230,7 @@ def main():
         # 6. Comprobar que el proceso esté corriendo
         print_step("🔍", "Comprobando estado del proceso en la Raspberry...")
         time.sleep(1.5)
-        stdin, stdout, stderr = ssh_client.exec_command('pgrep -f "python3 clock.py"')
+        stdin, stdout, stderr = ssh_client.exec_command('pgrep -f "clock.py"')
         pids = stdout.read().decode("utf-8").strip().splitlines()
 
         if pids:
