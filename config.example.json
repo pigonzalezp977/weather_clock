@@ -10,6 +10,7 @@
     "height": 320,
     "fullscreen": true,
     "hide_mouse": true,
+    "show_ip": true,
     "fps": 5,
     "weather_update_interval_sec": 900
   },

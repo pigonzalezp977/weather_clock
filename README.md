@@ -15,7 +15,7 @@ Muestra la hora, fecha, condiciones meteorológicas en tiempo real (temperatura,
 
 ```text
 +-------------------------------------------------------------------------------+
-|  Santiago [ CL ] [ DÍA ]                                                     |
+|  Santiago [ CL ] [ DÍA ]                   IP: 192.168.1.95  ● 13:18          |
 |                                                                               |
 |   13:18  42 (amarillo)                     [ Ícono Actual 72x72 ]             |
 |   15/09/2026 Mar (verde)                         Despejado                    |
@@ -36,6 +36,7 @@ Muestra la hora, fecha, condiciones meteorológicas en tiempo real (temperatura,
 
 ## ✨ Características Principales
 
+- **Identificación por IP en Pantalla**: Muestra sutilmente en la esquina superior derecha (arriba del sol/icono meteorológico) la dirección IP local de la Raspberry Pi, facilitando su identificación y acceso remoto.
 - **Reloj Digital Preciso**: Formato `HH:MM` en gran tamaño con segundero `SS` en amarillo.
 - **Pronóstico Meteorológico Semanal (5 Días)**: 5 tarjetas individuales con el día de la semana en español, fecha (`DD/MM`), mini ícono meteorológico y temperaturas Máxima (cálida) y Mínima (fría).
 - **Detección Astronómica Día / Noche**: Utiliza la coordenada solar de la API para saber con exactitud si es de día o de noche:
@@ -148,6 +149,44 @@ El script se encargará automáticamente de:
 4. Detener cualquier instancia anterior con `pkill -9 -f "python3 clock.py"`.
 5. Ejecutar la nueva versión en segundo plano apuntando a la pantalla del dispositivo (`DISPLAY=:0 nohup python3 clock.py > app.log 2>&1 &`).
 6. Verificar y mostrar el PID del proceso activo.
+
+---
+
+## 🔄 Reinicio Remoto (`reinicio.py`)
+
+Para reiniciar rápidamente la aplicación o la Raspberry Pi completa sin tener que desplegar de nuevo:
+
+```bash
+# Menú interactivo con opciones (App, Raspberry o Estado)
+python3 reinicio.py
+
+# Reiniciar únicamente la aplicación en pantalla (clock.py)
+python3 reinicio.py --app
+
+# Reiniciar la Raspberry Pi completa (sudo reboot con monitoreo)
+python3 reinicio.py --pi
+
+# Ver estado del sistema (uptime, temperatura CPU, RAM, proceso y últimos logs)
+python3 reinicio.py --status
+```
+
+---
+
+## 📋 Logs Diarios del Sistema
+
+Los registros se guardan por día en `logs/weather_clock_YYYY-MM-DD.log` con rotación a medianoche y retención de 30 días.
+
+Para consultarlos desde la Raspberry Pi:
+```bash
+# Ver log del día
+cat logs/weather_clock_$(date +%F).log
+
+# Monitorear en tiempo real
+tail -f logs/weather_clock_$(date +%F).log
+
+# Buscar errores o advertencias históricas
+grep -E "ERROR|WARNING" logs/*.log
+```
 
 ---
 
